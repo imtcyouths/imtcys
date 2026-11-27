@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Events – IMTCP Yavajanasakhyam</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo"><span class="logo-cross">✝</span><div><span class="logo-main">IMTCP</span><span class="logo-sub">Yavajanasakhyam</span></div></a>
+      <button class="nav-toggle" id="navToggle"><i class="fas fa-bars"></i></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="projects.html">Projects</a></li><li><a href="events.html" class="active">Events</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="fundraising.html" class="nav-btn">Donate</a></li><li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="page-hero"><div class="page-hero-content"><h1>Events</h1><p>Come, be part of something bigger</p></div></section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header"><h2>Upcoming Events</h2><p>Register below — all are welcome</p></div>
+      <div class="event-cards">
+        <div class="event-full-card"><div class="event-full-date"><span class="month">DEC</span><span class="day">08</span><span class="year">2024</span></div><div class="event-full-info"><h3>Youth Sunday Service</h3><p class="event-meta"><i class="fas fa-clock"></i> 9:30 AM &nbsp;|&nbsp; <i class="fas fa-map-marker-alt"></i> Immanuel Mar Thoma Church, Paruthippara</p><p>Youth-led Sunday morning service. All youth members are invited to participate in worship, scripture reading, and service.</p><a href="#register" class="btn btn-primary btn-sm">Register Now</a></div></div>
+        <div class="event-full-card"><div class="event-full-date"><span class="month">DEC</span><span class="day">15</span><span class="year">2024</span></div><div class="event-full-info"><h3>Christmas Celebration & Carol Night</h3><p class="event-meta"><i class="fas fa-clock"></i> 6:00 PM &nbsp;|&nbsp; <i class="fas fa-map-marker-alt"></i> Parish Hall, Paruthippara</p><p>An evening of carols, drama, and celebration to honour the birth of our Lord Jesus Christ. Families are welcome!</p><a href="#register" class="btn btn-primary btn-sm">Register Now</a></div></div>
+        <div class="event-full-card"><div class="event-full-date"><span class="month">JAN</span><span class="day">04</span><span class="year">2025</span></div><div class="event-full-info"><h3>New Year Youth Retreat</h3><p class="event-meta"><i class="fas fa-clock"></i> Full Day &nbsp;|&nbsp; <i class="fas fa-map-marker-alt"></i> Venue TBD</p><p>Start the new year with prayer, worship, reflection, and fellowship. A day to seek God's direction for the year ahead.</p><a href="#register" class="btn btn-primary btn-sm">Register Now</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-light" id="register">
+    <div class="container">
+      <div class="section-header"><h2>Event Registration</h2><p>Fill in the form below to register for any event</p></div>
+      <div class="form-container">
+        <div class="google-form-wrapper">
+          <p class="form-note"><i class="fas fa-info-circle"></i> <strong>How to register:</strong> Fill out the form below. You'll receive a confirmation on the email you provide.</p>
+          <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSe_REPLACE_WITH_YOUR_FORM_ID/viewform?embedded=true" width="100%" height="700" frameborder="0" marginheight="0" marginwidth="0" title="Event Registration Form">Loading registration form…</iframe>
+        </div>
+        <details class="alt-form-toggle">
+          <summary>Having trouble with the form above? Use this instead →</summary>
+          <form class="contact-form" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST">
+            <div class="form-group"><label>Full Name *</label><input type="text" name="name" placeholder="Your full name" required /></div>
+            <div class="form-row">
+              <div class="form-group"><label>Email *</label><input type="email" name="email" placeholder="your@email.com" required /></div>
+              <div class="form-group"><label>Phone</label><input type="tel" name="phone" placeholder="+91 00000 00000" /></div>
+            </div>
+            <div class="form-group"><label>Select Event *</label><select name="event" required><option value="">— Choose an event —</option><option>Youth Sunday Service (Dec 08)</option><option>Christmas Celebration & Carol Night (Dec 15)</option><option>New Year Youth Retreat (Jan 04)</option></select></div>
+            <div class="form-group"><label>Number of Attendees</label><input type="number" name="attendees" min="1" max="10" value="1" /></div>
+            <div class="form-group"><label>Any special requirements?</label><textarea name="notes" rows="3" placeholder="Dietary needs, accessibility, etc."></textarea></div>
+            <button type="submit" class="btn btn-primary">Submit Registration</button>
+          </form>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><span class="logo-cross">✝</span><strong>IMTCP Yavajanasakhyam</strong><p>Immanuel Mar Thoma Church<br>Paruthippara, Kerala</p></div>
+        <div class="footer-links"><h4>Quick Links</h4><ul><li><a href="about.html">About Us</a></li><li><a href="projects.html">Projects</a></li><li><a href="events.html">Events</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="fundraising.html">Donate</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div class="footer-contact"><h4>Connect</h4><p><i class="fas fa-map-marker-alt"></i> Paruthippara, Kerala, India</p><div class="social-icons"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-youtube"></i></a><a href="#"><i class="fab fa-whatsapp"></i></a></div></div>
+      </div>
+      <div class="footer-bottom"><p>© 2024 IMTCP Yavajanasakhyam. Made with <i class="fas fa-heart" style="color:#C9960C"></i> for the Glory of God.</p></div>
+    </div>
+  </footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
