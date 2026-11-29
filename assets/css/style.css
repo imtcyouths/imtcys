@@ -1,5 +1,5 @@
 /* ============================================
-   IMTCP Yavajanasakhyam – Main Stylesheet
+   IMTC Yuvajanasakhyam – Main Stylesheet
    Colors: Maroon #7B1C1C | Gold #C9960C
    ============================================ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -48,7 +48,7 @@ h1,h2,h3,h4{font-family:var(--font-heading);line-height:1.25;color:var(--maroon)
 .navbar.scrolled{background:rgba(255,255,255,.97);backdrop-filter:blur(10px)}
 .nav-container{max-width:1200px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:68px}
 .nav-logo{display:flex;align-items:center;gap:.6rem;color:var(--maroon);text-decoration:none}
-.logo-cross{font-size:1.5rem}
+.logo-img{height:48px;width:auto;display:block}
 .logo-main{display:block;font-family:var(--font-heading);font-weight:800;font-size:1.1rem;color:var(--maroon);line-height:1}
 .logo-sub{display:block;font-size:.7rem;color:var(--gold);font-weight:600;letter-spacing:.5px;line-height:1}
 .nav-links{display:flex;align-items:center;gap:.25rem}
@@ -253,9 +253,9 @@ cite{color:var(--gold-light);font-weight:600}
 
 /* FOOTER */
 .footer{background:#1a0a0a;color:rgba(255,255,255,.75);padding:4rem 0 0}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;padding-bottom:3rem}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr;gap:3rem;padding-bottom:3rem}
 .footer-brand{display:flex;flex-direction:column;gap:.5rem}
-.footer-brand .logo-cross{font-size:1.5rem}
+.footer-brand .logo-img{height:64px;background:#fff;border-radius:8px;padding:4px;align-self:flex-start}
 .footer-brand strong{color:var(--white);font-family:var(--font-heading);font-size:1rem}
 .footer-brand p{font-size:.875rem;color:rgba(255,255,255,.6);line-height:1.6}
 .footer-links h4,.footer-contact h4{color:var(--white);margin-bottom:1rem;font-size:.95rem}

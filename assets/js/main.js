@@ -1,4 +1,4 @@
-// IMTCP Yavajanasakhyam – Main JS
+// IMTC Yuvajanasakhyam – Main JS
 
 /* Navbar scroll + mobile toggle */
 const navbar = document.getElementById('navbar');
