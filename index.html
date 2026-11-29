@@ -19,10 +19,17 @@
     </div>
   </nav>
 
-  <section class="page-hero"><div class="page-hero-content"><h1>Our Projects & Work</h1><p>Faith in action — what we do for God and community</p></div></section>
+  <section class="page-hero"><div class="page-hero-content"><h1>Our Programs &amp; Works</h1><p>Faith in action — what we do for God and community</p></div></section>
+
+  <!-- TAB SWITCHER -->
+  <div class="tab-bar" role="tablist">
+    <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="programs" data-tab="programs"><i class="fas fa-calendar-alt"></i> Our Programs</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="works" data-tab="works"><i class="fas fa-hand-holding-heart"></i> Our Works</button>
+    <p class="swipe-hint"><i class="fas fa-hand-point-up"></i> Swipe left or right to switch</p>
+  </div>
 
   <!-- ANNUAL PROGRAMS TIMELINE -->
-  <section class="section bg-light" id="programs">
+  <section class="section bg-light tab-panel" id="programs" role="tabpanel">
     <div class="container">
       <div class="section-header"><h2>Annual Programs 2026–27</h2><p>Our full calendar of activities for the year — mark your dates!</p></div>
       <div class="programs-timeline">
@@ -99,6 +106,18 @@
       </div>
     </div>
   </section>
+  <!-- OUR WORKS -->
+  <section class="section bg-light tab-panel hidden" id="works" role="tabpanel">
+    <div class="container">
+      <div class="section-header"><h2>Our Works</h2><p>Faith in action — serving those in need</p></div>
+      <div class="works-grid">
+        <div class="work-card"><div class="work-icon"><i class="fas fa-hands-helping"></i></div><h3>Charity and Social Service</h3><p class="work-amount">₹<span class="count-up" data-target="200000">2,00,000</span></p></div>
+        <div class="work-card"><div class="work-icon"><i class="fas fa-house-chimney"></i></div><h3>Home for Homeless</h3><p class="work-amount">₹<span class="count-up" data-target="300000">3,00,000</span></p></div>
+        <div class="work-card"><div class="work-icon"><i class="fas fa-child"></i></div><h3>Sponsoring a Child</h3><p class="work-amount">₹<span class="count-up" data-target="80000">80,000</span></p></div>
+      </div>
+      <div class="works-total">Total: <strong>₹<span class="count-up" data-target="580000">5,80,000</span></strong></div>
+    </div>
+  </section>
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
@@ -108,6 +127,7 @@
       <div class="footer-bottom"><p>© 2026 IMTC Yuvajanasakhyam. Made with <i class="fas fa-heart" style="color:#c90c0c"></i> for the Glory of God.</p></div>
     </div>
   </footer>
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLSfrX6ogS23dxWEbVL49XceyGp4Eie4xgNannkOcj06H46aodw/viewform?usp=header" class="register-float" target="_blank" rel="noopener"><i class="fas fa-pen-to-square"></i> Register Here</a>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

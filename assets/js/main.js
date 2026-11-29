@@ -80,3 +80,41 @@ document.querySelectorAll('.card,.event-item,.event-full-card,.team-card,.value-
     if (e.isIntersecting) { el.style.opacity = '1'; el.style.transform = 'translateY(0)'; obs.unobserve(el); }
   }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }).observe(el);
 });
+
+/* Programs / Works tabs */
+const tabBtns = document.querySelectorAll('.tab-btn[data-tab]');
+function countUp(el) {
+  const target = +el.dataset.target, start = performance.now(), dur = 1500;
+  const fmt = n => n.toLocaleString('en-IN');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = fmt(target); return; }
+  (function step(now) {
+    const t = Math.min((now - start) / dur, 1), eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = fmt(Math.round(target * eased));
+    if (t < 1) requestAnimationFrame(step);
+  })(start);
+}
+function showTab(btn) {
+  if (!btn || btn.classList.contains('active')) return;
+  tabBtns.forEach(b => { b.classList.toggle('active', b === btn); b.setAttribute('aria-selected', b === btn); });
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== btn.dataset.tab));
+  document.querySelectorAll('#' + btn.dataset.tab + ' .count-up').forEach(countUp);
+}
+tabBtns.forEach(btn => btn.addEventListener('click', () => showTab(btn)));
+
+/* Swipe left/right on touch screens to switch tabs */
+let touchX = null, touchY = null;
+document.querySelectorAll('.tab-panel').forEach(panel => {
+  panel.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; }, { passive: true });
+  panel.addEventListener('touchend', e => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX, dy = e.changedTouches[0].clientY - touchY;
+    touchX = touchY = null;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return; // ignore taps and vertical scrolls
+    const list = [...tabBtns], i = list.findIndex(b => b.classList.contains('active'));
+    const next = list[i + (dx < 0 ? 1 : -1)];
+    if (!next) return;
+    showTab(next);
+    const bar = document.querySelector('.tab-bar');
+    if (bar && bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ behavior: 'smooth' });
+  }, { passive: true });
+});
