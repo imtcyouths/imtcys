@@ -81,8 +81,11 @@ document.querySelectorAll('.card,.event-item,.event-full-card,.team-card,.value-
   }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }).observe(el);
 });
 
-/* Programs / Works tabs */
+/* Programs / Works sliding tabs */
 const tabBtns = document.querySelectorAll('.tab-btn[data-tab]');
+const tabSliderTrack = document.getElementById('tabSliderTrack');
+const tabSliderWrap = document.querySelector('.tab-slider-wrap');
+
 function countUp(el) {
   const target = +el.dataset.target, start = performance.now(), dur = 1500;
   const fmt = n => n.toLocaleString('en-IN');
@@ -93,28 +96,72 @@ function countUp(el) {
     if (t < 1) requestAnimationFrame(step);
   })(start);
 }
-function showTab(btn) {
-  if (!btn || btn.classList.contains('active')) return;
-  tabBtns.forEach(b => { b.classList.toggle('active', b === btn); b.setAttribute('aria-selected', b === btn); });
-  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== btn.dataset.tab));
-  document.querySelectorAll('#' + btn.dataset.tab + ' .count-up').forEach(countUp);
+
+function updateSliderHeight(tabId) {
+  const panel = document.getElementById(tabId);
+  if (tabSliderWrap && panel) {
+    tabSliderWrap.style.height = panel.offsetHeight + 'px';
+  }
 }
+
+function showTab(btn) {
+  if (!btn) return;
+  const tabId = btn.dataset.tab;
+  const isWorks = (tabId === 'works');
+
+  tabBtns.forEach(b => {
+    const active = (b === btn);
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+
+  if (tabSliderTrack) {
+    tabSliderTrack.style.transform = isWorks ? 'translateX(-50%)' : 'translateX(0)';
+  }
+
+  updateSliderHeight(tabId);
+
+  if (isWorks) {
+    document.querySelectorAll('#works .count-up').forEach(countUp);
+  }
+}
+
 tabBtns.forEach(btn => btn.addEventListener('click', () => showTab(btn)));
 
-/* Swipe left/right on touch screens to switch tabs */
-let touchX = null, touchY = null;
-document.querySelectorAll('.tab-panel').forEach(panel => {
-  panel.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; }, { passive: true });
-  panel.addEventListener('touchend', e => {
-    if (touchX === null) return;
-    const dx = e.changedTouches[0].clientX - touchX, dy = e.changedTouches[0].clientY - touchY;
-    touchX = touchY = null;
-    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return; // ignore taps and vertical scrolls
-    const list = [...tabBtns], i = list.findIndex(b => b.classList.contains('active'));
-    const next = list[i + (dx < 0 ? 1 : -1)];
-    if (!next) return;
-    showTab(next);
-    const bar = document.querySelector('.tab-bar');
-    if (bar && bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ behavior: 'smooth' });
-  }, { passive: true });
+// Initialize height on load and resize
+window.addEventListener('load', () => updateSliderHeight('programs'));
+window.addEventListener('resize', () => {
+  const activeBtn = document.querySelector('.tab-btn.active');
+  if (activeBtn) updateSliderHeight(activeBtn.dataset.tab);
 });
+
+/* Touch swipe gesture on slider wrap for fluid swipe experience */
+let touchX = null, touchY = null;
+if (tabSliderWrap) {
+  tabSliderWrap.addEventListener('touchstart', e => {
+    touchX = e.touches[0].clientX;
+    touchY = e.touches[0].clientY;
+  }, { passive: true });
+
+  tabSliderWrap.addEventListener('touchend', e => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    const dy = e.changedTouches[0].clientY - touchY;
+    touchX = touchY = null;
+
+    // Minimum swipe distance 45px, more horizontal than vertical
+    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+
+    const list = [...tabBtns];
+    const currentIndex = list.findIndex(b => b.classList.contains('active'));
+    // Swiping left (dx < 0) moves to next tab; swiping right (dx > 0) moves to previous
+    const nextIndex = currentIndex + (dx < 0 ? 1 : -1);
+    if (nextIndex >= 0 && nextIndex < list.length) {
+      showTab(list[nextIndex]);
+      const bar = document.querySelector('.tab-bar');
+      if (bar && bar.getBoundingClientRect().top < 0) {
+        bar.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  }, { passive: true });
+}
